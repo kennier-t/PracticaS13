@@ -1,0 +1,75 @@
+@model AbonoModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Registro";
+}
+
+<h1>Registro</h1>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger text-center">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<form asp-action="Registro" method="post" id="formAbono">
+    <div class="mb-3">
+        <label for="Id_Compra" class="form-label">Compra</label>
+        <select class="form-control" id="Id_Compra" name="Id_Compra" required>
+            <option value="">Seleccione una compra</option>
+            @foreach (var compra in (List<CompraModel>)ViewBag.Compras)
+            {
+                <option value="@compra.Id_Compra">@compra.Descripcion</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="SaldoAnterior" class="form-label">Saldo Anterior</label>
+        <input type="text" class="form-control" id="SaldoAnterior" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label for="Monto" class="form-label">Abono</label>
+        <input type="number" step="0.01" class="form-control" id="Monto" name="Monto" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Abonar</button>
+</form>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#Id_Compra').change(function () {
+                var idCompra = $(this).val();
+                if (idCompra) {
+                    $.ajax({
+                        url: '@Url.Action("ObtenerSaldo", "Compra")',
+                        type: 'GET',
+                        data: { Id_Compra: idCompra },
+                        success: function (data) {
+                            if (data) {
+                                $('#SaldoAnterior').val(data.saldo.toFixed(2));
+                            }
+                        }
+                    });
+                } else {
+                    $('#SaldoAnterior').val('');
+                }
+            });
+
+            $('#formAbono').submit(function (e) {
+                var saldoAnterior = parseFloat($('#SaldoAnterior').val());
+                var monto = parseFloat($('#Monto').val());
+
+                if (monto > saldoAnterior) {
+                    e.preventDefault();
+                    alert('El abono no puede ser mayor al saldo anterior');
+                    return false;
+                }
+            });
+        });
+    </script>
+}

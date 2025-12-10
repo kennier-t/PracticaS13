@@ -1,0 +1,96 @@
+body {
+    background: rgb(206, 237, 233);
+    font-family: monospace;
+    padding: 20px;
+}
+
+h1 {
+    color: rgb(28, 170, 170);
+    border-color: rgb(3, 110, 83);
+    border-width: 2px;
+    border-style: solid;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.bienvenida {
+    color: rgb(28, 170, 170);
+    font-size: 1.3em;
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 2px solid rgb(3, 110, 83);
+    text-align: center;
+    background: white;
+    font-weight: bold;
+}
+
+.navbar-custom {
+    background: rgb(28, 170, 170);
+    padding: 15px;
+    border: 2px solid rgb(3, 110, 83);
+    margin-bottom: 30px;
+}
+
+.link {
+    color: rgb(65, 104, 231);
+    text-decoration: none;
+    padding: 8px 15px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.link:hover {
+    color: red;
+    outline: 3px solid red;
+}
+
+.btn-primary {
+    background: rgb(28, 170, 170);
+    border: 2px solid rgb(3, 110, 83);
+    color: white;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: rgb(3, 110, 83);
+    border: 2px solid rgb(3, 110, 83);
+}
+
+.table {
+    background: white;
+}
+
+.table-dark {
+    background: rgb(28, 170, 170);
+    color: white;
+}
+
+.form-label {
+    font-weight: bold;
+    color: rgb(3, 110, 83);
+}
+
+.form-control {
+    border: 2px solid rgb(3, 110, 83);
+    font-family: monospace;
+}
+
+.form-control:focus {
+    border-color: rgb(28, 170, 170);
+    box-shadow: 0 0 0 0.2rem rgba(28, 170, 170, 0.25);
+}
+
+.alert-success {
+    background: rgb(28, 170, 170);
+    color: white;
+    border: 2px solid rgb(3, 110, 83);
+}
+
+.alert-danger {
+    border: 2px solid red;
+}
+
+.alert-info {
+    border: 2px solid rgb(28, 170, 170);
+}
